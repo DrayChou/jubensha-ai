@@ -48,6 +48,22 @@ async def get_available_voices() -> Dict[str, Any]:
                 "voices": voices
             }
         
+        elif provider == "mili":
+            if hasattr(tts_service, 'get_voice_list'):
+                voice_response = await tts_service.get_voice_list()
+                if voice_response and voice_response.get('success'):
+                    return {
+                        "success": True,
+                        "provider": "mili",
+                        "data": voice_response.get('data', {}),
+                    }
+                return {
+                    "success": False,
+                    "error": voice_response.get('error', '获取mili声音列表失败') if voice_response else "获取mili声音列表失败",
+                    "provider": "mili",
+                }
+            return {"success": False, "error": "mili 服务不支持 get_voice_list", "provider": "mili"}
+
         elif provider == "minimax":
             # MiniMax需要调用API获取声音列表
             if hasattr(tts_service, 'get_voice_list'):

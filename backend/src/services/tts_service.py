@@ -20,6 +20,9 @@ class TTSService:
             # 延迟导入避免循环依赖
             from .cosyvoice_service import CosyVoice2ExTTSService
             return CosyVoice2ExTTSService(**config)
+        elif provider_lower == "mili":
+            from .mili_service import MiliTTSService
+            return MiliTTSService(**config)
         else:
             raise ValueError(f"Unsupported TTS provider: {provider}")
     

@@ -1,5 +1,6 @@
 """配置管理模块"""
 import os
+from pathlib import Path
 from typing import Dict, Any, Optional
 from dataclasses import dataclass
 from dotenv import load_dotenv
@@ -86,6 +87,10 @@ class ConfigManager:
                     extra_params["group_id"] = group_id
             elif provider == "cosyvoice2-ex":
                 extra_params["base_url"] = os.getenv("COSYVOICE_BASE_URL", "http://localhost:8189")
+            elif provider.lower() == "mili":
+                extra_params["command"] = os.getenv("MILI_TTS_CMD", str(Path.home() / "Models/mili-tts/mili-tts-zh"))
+                extra_params["voice"] = os.getenv("MILI_TTS_VOICE") or "SSB0005"
+                extra_params["speed"] = float(os.getenv("MILI_TTS_SPEED", "1.0"))
             
             self._tts_config = TTSConfig(
                 provider=provider,
